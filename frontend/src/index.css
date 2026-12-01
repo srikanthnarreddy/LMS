@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.case-card {
+  background: #fff;
+  border: 1px solid theme("colors.border");
+  border-radius: 4px;
+}
+.ledger-row {
+  border-bottom: 1px solid #e3e7ee;
+}
+.ledger-row:last-child {
+  border-bottom: none;
+}
+.btn-primary {
+  @apply bg-accent text-white border-2 border-accent rounded-lg font-semibold text-sm px-4 py-2;
+}
+.btn-primary:hover {
+  @apply bg-accent-hover border-accent-hover;
+}
+.btn-ghost {
+  @apply bg-transparent border border-border rounded-lg font-semibold text-sm px-4 py-2 text-text;
+}
+.btn-ghost:hover {
+  border-color: #8c99ad;
+}
+.field {
+  @apply w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-text;
+}
+.field:focus {
+  @apply outline-none border-2 border-accent;
+}
+.tag {
+  @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
