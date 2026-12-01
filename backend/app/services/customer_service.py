@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.exceptions import ConflictError, NotFoundError
 from app.crud.customer import customer_crud
 from app.models.customer import Customer
+from app.services.common import delete_or_conflict
 from app.schemas.customer import CustomerCreate, CustomerUpdate
 
 
@@ -35,4 +36,5 @@ def update_customer(db: Session, cust_id: int, payload: CustomerUpdate) -> Custo
 
 
 def delete_customer(db: Session, cust_id: int) -> None:
-    customer_crud.remove(db, get_customer(db, cust_id))
+    obj = get_customer(db, cust_id)
+    delete_or_conflict(db, lambda: customer_crud.remove(db, obj), "customer")

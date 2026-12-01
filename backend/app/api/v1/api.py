@@ -1,9 +1,13 @@
 from fastapi import APIRouter
 
-from app.api.v1.endpoints import auth, customers, tickets, users
+from app.api.v1.endpoints import auth, customers, employees, roles, teams, ticket_monitoring, tickets, users
 
 api_router = APIRouter()
 api_router.include_router(auth.router)
 api_router.include_router(users.router)
 api_router.include_router(tickets.router)
 api_router.include_router(customers.router)
+api_router.include_router(employees.router)
+api_router.include_router(roles.router)
+api_router.include_router(teams.router)
+api_router.include_router(ticket_monitoring.router)
